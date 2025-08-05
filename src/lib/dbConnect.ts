@@ -1,22 +1,37 @@
-import mongoose from "mongoose";
+import mongoose from 'mongoose';
 
-type ConnectionObject = {
-     isConnected?: Number
+const MONGODB_URI = process.env.MONGO_URI as string;
+
+if (!MONGODB_URI) {
+  throw new Error('Please define the MONGO_URI environment variable');
 }
 
-const connection : ConnectionObject = {}
+let cached = (global as any).mongoose;
 
-async function dbConnect() : Promise<void> {
-     if(connection.isConnected){
-          return
-     }
-
-     try {
-          const db = await mongoose.connect(process.env.MONGO_URI || '', {})
-          connection.isConnected = db.connections[0].readyState
-     } catch (error) {
-          process.exit(1)
-     }
+if (!cached) {
+  cached = (global as any).mongoose = { conn: null, promise: null };
 }
 
-export default dbConnect
+async function dbConnect() {
+  if (cached.conn) return cached.conn;
+
+  if (!cached.promise) {
+    cached.promise = mongoose.connect(MONGODB_URI, {
+      ssl: true,
+      tlsAllowInvalidCertificates: false, // optional
+      serverSelectionTimeoutMS: 5000,
+      family: 4, // IPv4 only
+    }).then(mongoose => mongoose);
+  }
+
+  try {
+    cached.conn = await cached.promise;
+  } catch (err) {
+    console.error('❌ MongoDB connection error:', err);
+    throw new Error('MongoDB connection failed');
+  }
+
+  return cached.conn;
+}
+
+export default dbConnect;
