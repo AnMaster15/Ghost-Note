@@ -72,7 +72,8 @@
     position: relative;
   }
   
-  body::before {
+  /* Background image removed - file not found */
+  /* body::before {
     content: "";
     position: absolute;
     top: 0;
@@ -85,7 +86,7 @@
     background-size: contain;
     opacity: 0.3;
     z-index: -1;
-  }
+  } */
 
   /* For WebKit browsers (Chrome, Safari, Edge) */
 ::-webkit-scrollbar {

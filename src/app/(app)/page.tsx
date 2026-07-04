@@ -221,7 +221,7 @@ export default function Home() {
             
             <div className="flex items-center gap-6">
               <a 
-                href="https://www.instagram.com/samdeep_.s/" 
+                href="https://www.instagram.com/anchitmehra/" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="text-stone-500 transition-colors hover:text-stone-700"
@@ -231,7 +231,7 @@ export default function Home() {
                 </svg>
               </a>
               <a 
-                href="https://www.github.com/SamdeepSharma/" 
+                href="https://www.github.com/Anmaster15/" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="text-stone-500 transition-colors hover:text-stone-700"
@@ -241,7 +241,7 @@ export default function Home() {
                 </svg>
               </a>
               <a 
-                href="https://www.linkedin.com/in/samdeep-sharma-20894b283/" 
+                href="https://www.linkedin.com/in/anchitmehra/" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="text-stone-500 transition-colors hover:text-stone-700"
@@ -251,7 +251,7 @@ export default function Home() {
                 </svg>
               </a>
               <a
-                href="mailto:sharmasamdeep1@gmail.com"
+                href="mailto:anchitmehra2018@gmail.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-stone-500 transition-colors hover:text-stone-700"

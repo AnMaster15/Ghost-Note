@@ -26,7 +26,7 @@ const Dashboard = () => {
      const { toast } = useToast()
 
      const handleDeleteMessage = (messageId: string) => {
-          messages.filter((message) => message._id !== messageId)
+          setMessages(messages.filter((message) => message._id?.toString() !== messageId))
           fetchMessages(true);
      }
 
@@ -253,7 +253,7 @@ const Dashboard = () => {
                               <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4'>
                                    {messages.map((message: Message) => (
                                         <MessageCard
-                                             key={Number(message._id)}
+                                             key={message._id?.toString() || Math.random()}
                                              message={message}
                                              onMessageDelete={handleDeleteMessage}
                                         />
